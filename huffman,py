@@ -1,0 +1,17 @@
+import heapq
+
+n = int(input("Enter number of chars: "))
+chars = list(input("Enter chars: "))
+freq = list(map(int, input("Enter freqs: ").split()))
+heap = [[f,[c,""]] for c,f in zip(chars,freq)]
+heapq.heapify(heap)
+
+while len(heap)>1:
+    lo,hi = heapq.heappop(heap), heapq.heappop(heap)
+    for p in lo[1:]: p[1]='0'+p[1]
+    for p in hi[1:]: p[1]='1'+p[1]
+    heapq.heappush(heap,[lo[0]+hi[0]]+lo[1:]+hi[1:])
+
+print("Huffman Codes:")
+for c in sorted(heapq.heappop(heap)[1:], key=lambda x: x[0]):
+    print(c[0], ":", c[1])
